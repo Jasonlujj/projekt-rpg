@@ -17,7 +17,8 @@ Postac::Postac(string nazwa, int hp, int mana, int sila, int obrona, int zreczno
     obrona(obrona),
     zrecznosc(zrecznosc),
     kryt(kryt),
-    nalozylOgluszenie(false)
+    nalozylOgluszenie(false),
+    obnizonaObrona(0)
 {
 }
 
@@ -95,6 +96,24 @@ void Postac::setMana(int nowaMana){
 void Postac::wyleczDoPelna(){
     hp = maxHp;
     mana = maxMana;
+    obrona = obrona + obnizonaObrona;
+    obnizonaObrona = 0;
+}
+
+void Postac::obnizObroneTymczasowo(int wartosc){
+    int ileOdjac = wartosc;
+    if (obrona - ileOdjac < 0){
+        ileOdjac = obrona;
+    }
+
+    if (ileOdjac > 0){
+        obrona = obrona - ileOdjac;
+        obnizonaObrona = obnizonaObrona + ileOdjac;
+        cout << getNazwa() << " traci " << ileOdjac << " obrony do konca walki! (Aktualna obrona: " << obrona << ")\n";
+    }
+    else{
+        cout << "Obrona " << getNazwa() << " nie moze juz spasc nizej (0)!\n";
+    }
 }
 
 bool Postac::czyNalozylOgluszenie() const{

@@ -40,6 +40,10 @@ void przeprowadzWalke(Postac* gracz, Boss* boss){
             if (obrazeniaBossa > 0){
                 gracz->otrzymajObrazenia(obrazeniaBossa);
             }
+            if (gracz->czyZyje() && boss->getObnizenieObronyCelu() > 0){
+                gracz->obnizObroneTymczasowo(boss->getObnizenieObronyCelu());
+                boss->resetujObnizenieObronyCelu();
+            }
         }
 
         tura = tura + 1;
@@ -53,7 +57,7 @@ void przeprowadzWalke(Postac* gracz, Boss* boss){
         cout << "Otrzymujesz " << nagroda << " zlota.\n";
     }
     else{
-        cout << "PORAZKA! " << boss->getNazwa() << " okazal sie silniejszy. Na otarcie łez po drodze znalazles 30 monet\n";
+        cout << "PORAZKA! " << boss->getNazwa() << " okazal sie silniejszy. Na otarcie lez po drodze znalazles 30 monet.\n";
         gracz->dodajZloto(30);
         cout << "Wracasz do obozu, aby sie wzmocnic i sprobowac ponownie.\n";
     }
@@ -118,7 +122,7 @@ int main(){
         cout << "3. Sklep (kup przedmiot)\n";
         cout << "4. Sprzedaj przedmiot\n";
         cout << "5. Awansuj poziom (koszt: " << kosztAwansu << " zlota)\n";
-        cout << "6. Walcz z bossem (Wynaturzony Leonidas)\n";
+        cout << "6. Walcz z bossem\n";
         cout << "0. Wyjdz z gry\n";
         cout << "Wybor: ";
         cin >> akcja;
@@ -170,9 +174,31 @@ int main(){
             }
         }
         else if (akcja == 6){
-            Boss* boss = new WynaturzonyLeonidas();
-            przeprowadzWalke(gracz, boss);
-            delete boss;
+            cout << "Wybierz bossa:\n";
+            cout << "1. Wynaturzony Leonidas\n";
+            cout << "2. Edwardinio Gierek\n";
+            cout << "0. Wroc\n";
+            cout << "Wybor: ";
+
+            int wyborBossa = 0;
+            cin >> wyborBossa;
+
+            Boss* boss = nullptr;
+
+            if (wyborBossa == 1){
+                boss = new WynaturzonyLeonidas();
+            }
+            else if (wyborBossa == 2){
+                boss = new EdwardinioGierek();
+            }
+            else if (wyborBossa != 0){
+                cout << "Nieznany boss!\n";
+            }
+
+            if (boss != nullptr){
+                przeprowadzWalke(gracz, boss);
+                delete boss;
+            }
         }
         else if (akcja == 0){
             dziala = false;

@@ -22,6 +22,7 @@ protected:
     int zrecznosc;
     bool nalozylOgluszenie;
     int kryt;
+    int obnizonaObrona;
 
     virtual void dodajBonusy(const Przedmiot& p);
     virtual void odejmijBonusy(const Przedmiot& p);
@@ -47,6 +48,7 @@ public:
     virtual void wyleczDoPelna();
     bool czyNalozylOgluszenie() const;
     void resetujOgluszenie();
+    void obnizObroneTymczasowo(int wartosc);
     bool zuzyjMane(int koszt);
     void dodajZloto(int ilosc);
     bool wydajZloto(int ilosc);
