@@ -20,12 +20,14 @@ protected:
     int sila;
     int obrona;
     int zrecznosc;
+    bool nalozylOgluszenie;
+    int kryt;
 
     virtual void dodajBonusy(const Przedmiot& p);
     virtual void odejmijBonusy(const Przedmiot& p);
 
 public:
-    Postac(std::string nazwa, int hp, int mana, int sila, int obrona, int zrecznosc);
+    Postac(std::string nazwa, int hp, int mana, int sila, int obrona, int zrecznosc, int kryt);
     virtual ~Postac();
 
     std::string getNazwa() const;
@@ -38,10 +40,13 @@ public:
     int getSila() const;
     int getObrona() const;
     int getZrecznosc() const;
+    int getKryt() const;
 
     void setHp(int noweHp);
     void setMana(int nowaMana);
-    void wyleczDoPelna();
+    virtual void wyleczDoPelna();
+    bool czyNalozylOgluszenie() const;
+    void resetujOgluszenie();
     bool zuzyjMane(int koszt);
     void dodajZloto(int ilosc);
     bool wydajZloto(int ilosc);

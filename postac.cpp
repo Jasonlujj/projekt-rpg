@@ -4,7 +4,7 @@
 
 using namespace std;
 
-Postac::Postac(string nazwa, int hp, int mana, int sila, int obrona, int zrecznosc):
+Postac::Postac(string nazwa, int hp, int mana, int sila, int obrona, int zrecznosc, int kryt):
     nazwa(nazwa),
     poziom(1),
     zloto(0),
@@ -15,7 +15,9 @@ Postac::Postac(string nazwa, int hp, int mana, int sila, int obrona, int zreczno
     maxMana(mana),
     sila(sila),
     obrona(obrona),
-    zrecznosc(zrecznosc)
+    zrecznosc(zrecznosc),
+    kryt(kryt),
+    nalozylOgluszenie(false)
 {
 }
 
@@ -62,6 +64,10 @@ int Postac::getZrecznosc() const{
     return zrecznosc;
 }
 
+int Postac::getKryt() const{
+    return kryt;
+}
+
 void Postac::setHp(int noweHp){
     if (noweHp > maxHp){
         hp = maxHp;
@@ -89,6 +95,14 @@ void Postac::setMana(int nowaMana){
 void Postac::wyleczDoPelna(){
     hp = maxHp;
     mana = maxMana;
+}
+
+bool Postac::czyNalozylOgluszenie() const{
+    return nalozylOgluszenie;
+}
+
+void Postac::resetujOgluszenie(){
+    nalozylOgluszenie = false;
 }
 
 bool Postac::zuzyjMane(int koszt){
@@ -153,6 +167,7 @@ void Postac::dodajBonusy(const Przedmiot& p){
     sila = sila + p.getBonusSila();
     obrona = obrona + p.getBonusObrona();
     zrecznosc = zrecznosc + p.getBonusZrecznosc();
+    kryt = kryt + p.getBonusKryt();
 }
 
 void Postac::odejmijBonusy(const Przedmiot& p){
@@ -163,6 +178,7 @@ void Postac::odejmijBonusy(const Przedmiot& p){
     sila = sila - p.getBonusSila();
     obrona = obrona - p.getBonusObrona();
     zrecznosc = zrecznosc - p.getBonusZrecznosc();
+    kryt = kryt - p.getBonusKryt();
 }
 
 bool Postac::czyPelnyEkwipunek() const{
@@ -241,5 +257,6 @@ void Postac::pokazStatystyki() const{
     cout << "Sila: " << sila << "\n";
     cout << "Obrona: " << obrona << "\n";
     cout << "Zrecznosc: " << zrecznosc << "%\n";
+    cout << "Szansa na kryt: " << kryt << "%\n";
     cout << "Zloto: " << zloto << "\n";
 }

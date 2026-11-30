@@ -34,20 +34,14 @@ public:
 
 class Lucznik : public Postac{
 private:
-    int kryt;
-
-protected:
-    void dodajBonusy(const Przedmiot& p) override;
-    void odejmijBonusy(const Przedmiot& p) override;
+    int tymczasowaZrecznosc;
 
 public:
     Lucznik();
     Lucznik(std::string nazwa);
 
-    int getKryt() const;
-
+    void wyleczDoPelna() override;
     void awansuj() override;
-    void pokazStatystyki() const override;
     int wykonajAtak() override;
 };
 

@@ -6,9 +6,60 @@
 #include "Postac.h"
 #include "Bohaterowie.h"
 #include "Sklep.h"
-#include <cmath>
+#include "boss.h"
 
 using namespace std;
+
+void przeprowadzWalke(Postac* gracz, Boss* boss){
+    cout << "\n=== ROZPOCZYNA SIE WALKA ===\n";
+    boss->pokazStatystyki();
+
+    int tura = 1;
+
+    while (gracz->czyZyje() && boss->czyZyje()){
+        cout << "\n--- TURA " << tura << " ---\n";
+        cout << gracz->getNazwa() << " - HP: " << gracz->getHp() << "/" << gracz->getMaxHp() << " | Mana: " << gracz->getMana() << "/" << gracz->getMaxMana() << "\n";
+        cout << boss->getNazwa() << " - HP: " << boss->getHp() << "/" << boss->getMaxHp() << "\n";
+
+        int obrazeniaGracza = gracz->wykonajAtak();
+        if (obrazeniaGracza > 0){
+            boss->otrzymajObrazenia(obrazeniaGracza);
+        }
+
+        if (boss->czyZyje() == false){
+            break;
+        }
+
+        cout << "\n";
+        if (gracz->czyNalozylOgluszenie()){
+            cout << boss->getNazwa() << " jest ogluszony i traci swoja ture!\n";
+            gracz->resetujOgluszenie();
+        }
+        else{
+            int obrazeniaBossa = boss->wykonajAtak();
+            if (obrazeniaBossa > 0){
+                gracz->otrzymajObrazenia(obrazeniaBossa);
+            }
+        }
+
+        tura = tura + 1;
+    }
+
+    cout << "\n=== KONIEC WALKI ===\n";
+    if (gracz->czyZyje()){
+        int nagroda = boss->getNagrodaZloto();
+        gracz->dodajZloto(nagroda);
+        cout << "ZWYCIESTWO! Pokonales " << boss->getNazwa() << "!\n";
+        cout << "Otrzymujesz " << nagroda << " zlota.\n";
+    }
+    else{
+        cout << "PORAZKA! " << boss->getNazwa() << " okazal sie silniejszy. Na otarcie łez po drodze znalazles 30 monet\n";
+        gracz->dodajZloto(30);
+        cout << "Wracasz do obozu, aby sie wzmocnic i sprobowac ponownie.\n";
+    }
+
+    gracz->wyleczDoPelna();
+}
 
 int main(){
     srand(time(0));
@@ -58,7 +109,8 @@ int main(){
 
     while (dziala){
         int akcja = 0;
-        int kosztAwansu = 100 * pow(1.6, gracz->getPoziom() - 1);
+        int poziom = gracz->getPoziom();
+        int kosztAwansu = poziom * poziom * 100;
 
         cout << "\n=== MENU ===\n";
         cout << "1. Pokaz statystyki\n";
@@ -66,7 +118,7 @@ int main(){
         cout << "3. Sklep (kup przedmiot)\n";
         cout << "4. Sprzedaj przedmiot\n";
         cout << "5. Awansuj poziom (koszt: " << kosztAwansu << " zlota)\n";
-        cout << "6. Test ataku\n";
+        cout << "6. Walcz z bossem (Wynaturzony Leonidas)\n";
         cout << "0. Wyjdz z gry\n";
         cout << "Wybor: ";
         cin >> akcja;
@@ -118,8 +170,9 @@ int main(){
             }
         }
         else if (akcja == 6){
-            int obrazenia = gracz->wykonajAtak();
-            cout << "Zadane obrazenia: " << obrazenia << "\n";
+            Boss* boss = new WynaturzonyLeonidas();
+            przeprowadzWalke(gracz, boss);
+            delete boss;
         }
         else if (akcja == 0){
             dziala = false;
