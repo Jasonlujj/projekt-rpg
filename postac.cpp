@@ -8,6 +8,7 @@ Postac::Postac(string nazwa, int hp, int mana, int sila, int obrona, int zreczno
     nazwa(nazwa),
     poziom(1),
     zloto(0),
+    liczbaPrzedmiotow(0),
     hp(hp),
     maxHp(hp),
     mana(mana),
@@ -141,6 +142,91 @@ bool Postac::czyZyje() const{
     }
     else{
         return false;
+    }
+}
+
+void Postac::dodajBonusy(const Przedmiot& p){
+    maxHp = maxHp + p.getBonusHp();
+    hp = hp + p.getBonusHp();
+    maxMana = maxMana + p.getBonusMana();
+    mana = mana + p.getBonusMana();
+    sila = sila + p.getBonusSila();
+    obrona = obrona + p.getBonusObrona();
+    zrecznosc = zrecznosc + p.getBonusZrecznosc();
+}
+
+void Postac::odejmijBonusy(const Przedmiot& p){
+    maxHp = maxHp - p.getBonusHp();
+    setHp(hp);
+    maxMana = maxMana - p.getBonusMana();
+    setMana(mana);
+    sila = sila - p.getBonusSila();
+    obrona = obrona - p.getBonusObrona();
+    zrecznosc = zrecznosc - p.getBonusZrecznosc();
+}
+
+bool Postac::czyPelnyEkwipunek() const{
+    if (liczbaPrzedmiotow >= 5){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+
+bool Postac::czyPosiadaPrzedmiot(const Przedmiot& p) const{
+    for (int i = 0; i < liczbaPrzedmiotow; i++){
+        if (ekwipunek[i] == p){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Postac::dodajPrzedmiot(const Przedmiot& p){
+    if (czyPelnyEkwipunek()){
+        return false;
+    }
+    if (czyPosiadaPrzedmiot(p)){
+        return false;
+    }
+
+    ekwipunek[liczbaPrzedmiotow] = p;
+    liczbaPrzedmiotow = liczbaPrzedmiotow + 1;
+    dodajBonusy(p);
+    return true;
+}
+
+bool Postac::sprzedajPrzedmiot(string nazwaPrzedmiotu){
+    for (int i = 0; i < liczbaPrzedmiotow; i++){
+        if (ekwipunek[i].getNazwa() == nazwaPrzedmiotu){
+            int zwrot = ekwipunek[i].getCena() * 0.3;
+            dodajZloto(zwrot);
+            odejmijBonusy(ekwipunek[i]);
+
+            cout << "Sprzedano: " << ekwipunek[i].getNazwa() << " za " << zwrot << " zlota.\n";
+
+            for (int j = i; j < liczbaPrzedmiotow - 1; j++){
+                ekwipunek[j] = ekwipunek[j + 1];
+            }
+
+            liczbaPrzedmiotow = liczbaPrzedmiotow - 1;
+            return true;
+        }
+    }
+    return false;
+}
+
+void Postac::pokazEkwipunek() const{
+    cout << "=== Ekwipunek (" << liczbaPrzedmiotow << "/5) ===\n";
+
+    if (liczbaPrzedmiotow == 0){
+        cout << "Ekwipunek jest pusty.\n";
+        return;
+    }
+
+    for (int i = 0; i < liczbaPrzedmiotow; i++){
+        cout << i + 1 << ". " << ekwipunek[i] << "\n";
     }
 }
 

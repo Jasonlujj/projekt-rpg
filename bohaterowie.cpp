@@ -48,6 +48,16 @@ int Mag::getInteligencja() const{
     return inteligencja;
 }
 
+void Mag::dodajBonusy(const Przedmiot& p){
+    Postac::dodajBonusy(p);
+    inteligencja = inteligencja + p.getBonusInteligencja();
+}
+
+void Mag::odejmijBonusy(const Przedmiot& p){
+    Postac::odejmijBonusy(p);
+    inteligencja = inteligencja - p.getBonusInteligencja();
+}
+
 void Mag::awansuj(){
     Postac::awansuj();
     maxHp = maxHp + 10;
@@ -86,6 +96,16 @@ Lucznik::Lucznik(string nazwa):
 
 int Lucznik::getKryt() const{
     return kryt;
+}
+
+void Lucznik::dodajBonusy(const Przedmiot& p){
+    Postac::dodajBonusy(p);
+    kryt = kryt + p.getBonusKryt();
+}
+
+void Lucznik::odejmijBonusy(const Przedmiot& p){
+    Postac::odejmijBonusy(p);
+    kryt = kryt - p.getBonusKryt();
 }
 
 void Lucznik::awansuj(){

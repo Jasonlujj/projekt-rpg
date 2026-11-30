@@ -2,13 +2,15 @@
 #define POSTAC_H
 
 #include <string>
+#include "Przedmiot.h"
 
-class Postac
-{
+class Postac{
 private:
     std::string nazwa;
     int poziom;
     int zloto;
+    Przedmiot ekwipunek[5];
+    int liczbaPrzedmiotow;
 
 protected:
     int hp;
@@ -18,6 +20,9 @@ protected:
     int sila;
     int obrona;
     int zrecznosc;
+
+    virtual void dodajBonusy(const Przedmiot& p);
+    virtual void odejmijBonusy(const Przedmiot& p);
 
 public:
     Postac(std::string nazwa, int hp, int mana, int sila, int obrona, int zrecznosc);
@@ -42,6 +47,12 @@ public:
     bool wydajZloto(int ilosc);
     void otrzymajObrazenia(int obrazenia);
     bool czyZyje() const;
+
+    bool czyPelnyEkwipunek() const;
+    bool czyPosiadaPrzedmiot(const Przedmiot& p) const;
+    bool dodajPrzedmiot(const Przedmiot& p);
+    bool sprzedajPrzedmiot(std::string nazwaPrzedmiotu);
+    void pokazEkwipunek() const;
 
     virtual void awansuj();
     virtual void pokazStatystyki() const;
